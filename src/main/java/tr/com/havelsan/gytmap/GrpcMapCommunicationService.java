@@ -16,7 +16,7 @@ public final class GrpcMapCommunicationService extends MapCommunicationServiceGr
     }
 
     @Override
-    public void subscribeNodeRemove(Empty request, StreamObserver<NodeGeoPosition> responseObserver) {
+    public void subscribeNodeRemove(Empty request, StreamObserver<NodeId> responseObserver) {
         eventBus.registerNodeRemoveSubscriber(responseObserver);
     }
 

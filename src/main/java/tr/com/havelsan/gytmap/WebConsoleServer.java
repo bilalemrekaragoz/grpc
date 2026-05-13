@@ -45,7 +45,7 @@ public final class WebConsoleServer {
         ));
         server.createContext("/api/publish/node-remove", exchange -> handleProtoPublish(
             exchange,
-            NodeGeoPosition::newBuilder,
+            NodeId::newBuilder,
             builder -> eventBus.publishNodeRemove(builder.build()),
             "NodeRemove"
         ));

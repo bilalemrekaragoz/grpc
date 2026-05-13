@@ -7,14 +7,14 @@ import java.util.Map;
 
 public final class MapEventBus {
     private final StreamBroadcaster<NodeGeoPosition> nodePositionBroadcaster = new StreamBroadcaster<>();
-    private final StreamBroadcaster<NodeGeoPosition> nodeRemoveBroadcaster = new StreamBroadcaster<>();
+    private final StreamBroadcaster<NodeId> nodeRemoveBroadcaster = new StreamBroadcaster<>();
     private final StreamBroadcaster<Plan> planBroadcaster = new StreamBroadcaster<>();
 
     public void registerNodePositionSubscriber(StreamObserver<NodeGeoPosition> observer) {
         nodePositionBroadcaster.register(observer);
     }
 
-    public void registerNodeRemoveSubscriber(StreamObserver<NodeGeoPosition> observer) {
+    public void registerNodeRemoveSubscriber(StreamObserver<NodeId> observer) {
         nodeRemoveBroadcaster.register(observer);
     }
 
@@ -26,8 +26,8 @@ public final class MapEventBus {
         nodePositionBroadcaster.broadcast(nodeGeoPosition);
     }
 
-    public void publishNodeRemove(NodeGeoPosition nodeGeoPosition) {
-        nodeRemoveBroadcaster.broadcast(nodeGeoPosition);
+    public void publishNodeRemove(NodeId nodeId) {
+        nodeRemoveBroadcaster.broadcast(nodeId);
     }
 
     public void publishPlan(Plan plan) {

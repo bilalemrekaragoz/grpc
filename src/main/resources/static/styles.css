@@ -156,6 +156,11 @@ textarea {
     font-size: 1.35rem;
 }
 
+.panel-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
 .panel-head span,
 .panel-note {
     color: var(--muted);
@@ -164,6 +169,10 @@ textarea {
 .panel-note {
     margin: -2px 0 16px;
     line-height: 1.5;
+}
+
+.panel-head-compact {
+    margin-bottom: 14px;
 }
 
 label {
@@ -234,6 +243,77 @@ button:hover {
     box-shadow: 0 12px 24px rgba(255, 122, 61, 0.24);
 }
 
+.waypoint-builder {
+    margin-bottom: 22px;
+    padding: 18px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.waypoint-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 14px;
+}
+
+.waypoint-empty-state {
+    padding: 14px 16px;
+    border-radius: 16px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.waypoint-list {
+    display: grid;
+    gap: 12px;
+}
+
+.waypoint-card {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.waypoint-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.waypoint-card-head strong {
+    display: block;
+    color: var(--mint);
+    margin-bottom: 4px;
+}
+
+.waypoint-card-head span {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.waypoint-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    color: var(--text);
+}
+
+.waypoint-remove-button {
+    padding: 10px 14px;
+    background: rgba(255, 176, 163, 0.9);
+    color: #24120f;
+    box-shadow: none;
+}
+
+.waypoint-remove-button:hover {
+    box-shadow: none;
+}
+
 .activity-log {
     display: grid;
     gap: 12px;
@@ -293,7 +373,8 @@ button:hover {
     }
 
     .triple-input,
-    .double-input {
+    .double-input,
+    .waypoint-card-grid {
         grid-template-columns: 1fr;
     }
 

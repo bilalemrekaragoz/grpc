@@ -84,28 +84,7 @@
                     Node Id
                     <input type="text" id="node-remove-id" value="node-01" required>
                 </label>
-                <div class="triple-input">
-                    <label>
-                        Latitude
-                        <input type="number" id="node-remove-lat" step="0.000001" value="39.920770" required>
-                    </label>
-                    <label>
-                        Longitude
-                        <input type="number" id="node-remove-lon" step="0.000001" value="32.854110" required>
-                    </label>
-                    <label>
-                        Altitude
-                        <input type="number" id="node-remove-alt" step="0.1" value="0" required>
-                    </label>
-                </div>
-                <label>
-                    Node Type
-                    <select id="node-remove-type">
-                        <option value="GCS">GCS</option>
-                        <option value="FRIEND_GCS">FRIEND_GCS</option>
-                        <option value="APP6">APP6</option>
-                    </select>
-                </label>
+                <p class="panel-note">Bu akış artık yalnızca `NodeId` mesajı taşır. Silinecek düğüm için sadece `id` gönderilir.</p>
                 <button type="submit">Gönder</button>
             </form>
 
@@ -124,29 +103,44 @@
                         <input type="number" id="plan-color" value="1" required>
                     </label>
                 </div>
-                <label>
-                    Waypoint List JSON
-                    <textarea id="plan-waypoints" spellcheck="false">[
-  {
-    "position": {
-      "latitude": 39.92077,
-      "longitude": 32.85411,
-      "altitude": 1000
-    },
-    "type": "WAYPOINT",
-    "radius": 0
-  },
-  {
-    "position": {
-      "latitude": 39.93077,
-      "longitude": 32.86411,
-      "altitude": 1200
-    },
-    "type": "LOITER",
-    "radius": 150
-  }
-]</textarea>
-                </label>
+                <section class="waypoint-builder">
+                    <div class="panel-head panel-head-compact">
+                        <h3>Waypoint Ekle</h3>
+                        <span>Listeye ekle, çıkar, sonra planı gönder</span>
+                    </div>
+                    <div class="triple-input">
+                        <label>
+                            Latitude
+                            <input type="number" id="waypoint-lat" step="0.000001" value="39.920770" required>
+                        </label>
+                        <label>
+                            Longitude
+                            <input type="number" id="waypoint-lon" step="0.000001" value="32.854110" required>
+                        </label>
+                        <label>
+                            Altitude
+                            <input type="number" id="waypoint-alt" step="0.1" value="1000" required>
+                        </label>
+                    </div>
+                    <div class="double-input">
+                        <label>
+                            Waypoint Type
+                            <select id="waypoint-type">
+                                <option value="WAYPOINT">WAYPOINT</option>
+                                <option value="LOITER">LOITER</option>
+                            </select>
+                        </label>
+                        <label>
+                            Radius
+                            <input type="number" id="waypoint-radius" step="0.1" value="0" required>
+                        </label>
+                    </div>
+                    <div class="waypoint-actions">
+                        <button type="button" id="add-waypoint-button">Listeye Ekle</button>
+                    </div>
+                    <div id="waypoint-empty-state" class="waypoint-empty-state">Henüz waypoint eklenmedi.</div>
+                    <div id="waypoint-list" class="waypoint-list"></div>
+                </section>
                 <button type="submit">Gönder</button>
             </form>
 
