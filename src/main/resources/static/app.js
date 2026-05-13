@@ -197,7 +197,7 @@ document.getElementById("plan-form").addEventListener("submit", async event => {
         const payload = {
             id: textValue("plan-id"),
             colorType: numericValue("plan-color"),
-            waypointList: planWaypoints
+            waypoint: planWaypoints
         };
 
         await sendPayload("/api/publish/plan", "Plan yayınlandı", payload);

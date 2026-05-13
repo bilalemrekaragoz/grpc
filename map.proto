@@ -38,7 +38,7 @@ enum NodeType {
 
 message Plan {
   string id = 1;
-  repeated Waypoint waypointList = 2;
+  repeated Waypoint waypoint = 2;
   int32 colorType = 3;
 }
 
