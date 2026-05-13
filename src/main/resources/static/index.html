@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Publisher Console</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+    <div class="background-orbit orbit-a"></div>
+    <div class="background-orbit orbit-b"></div>
+    <main class="shell">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">gRPC Broadcast Console</p>
+                <h1>Service yayını tek panelden yönetilir.</h1>
+                <p class="hero-copy">
+                    gRPC aboneleri 5542 portundan bağlı kalır. Bu panel, protodaki tüm mesaj tiplerini üretip ilgili stream'lere yayınlamak için kullanılır.
+                </p>
+            </div>
+            <div class="status-panel">
+                <div class="status-card">
+                    <span>Node Position</span>
+                    <strong id="status-node-position">0</strong>
+                </div>
+                <div class="status-card">
+                    <span>Node Remove</span>
+                    <strong id="status-node-remove">0</strong>
+                </div>
+                <div class="status-card">
+                    <span>Plan Update</span>
+                    <strong id="status-plan">0</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <form class="panel" id="node-position-form">
+                <div class="panel-head">
+                    <h2>NodeGeoPosition</h2>
+                    <span>subscribeNodePositionUpdate</span>
+                </div>
+                <label>
+                    Node Id
+                    <input type="text" id="node-position-id" value="node-01" required>
+                </label>
+                <div class="triple-input">
+                    <label>
+                        Latitude
+                        <input type="number" id="node-position-lat" step="0.000001" value="39.920770" required>
+                    </label>
+                    <label>
+                        Longitude
+                        <input type="number" id="node-position-lon" step="0.000001" value="32.854110" required>
+                    </label>
+                    <label>
+                        Altitude
+                        <input type="number" id="node-position-alt" step="0.1" value="1100" required>
+                    </label>
+                </div>
+                <div class="double-input">
+                    <label>
+                        Node Type
+                        <select id="node-position-type">
+                            <option value="GCS">GCS</option>
+                            <option value="FRIEND_GCS">FRIEND_GCS</option>
+                            <option value="APP6">APP6</option>
+                        </select>
+                    </label>
+                    <label>
+                        App6 Symbol Code
+                        <input type="text" id="node-position-app6" placeholder="İsteğe bağlı">
+                    </label>
+                </div>
+                <button type="submit">Gönder</button>
+            </form>
+
+            <form class="panel" id="node-remove-form">
+                <div class="panel-head">
+                    <h2>Node Remove</h2>
+                    <span>subscribeNodeRemove</span>
+                </div>
+                <label>
+                    Node Id
+                    <input type="text" id="node-remove-id" value="node-01" required>
+                </label>
+                <div class="triple-input">
+                    <label>
+                        Latitude
+                        <input type="number" id="node-remove-lat" step="0.000001" value="39.920770" required>
+                    </label>
+                    <label>
+                        Longitude
+                        <input type="number" id="node-remove-lon" step="0.000001" value="32.854110" required>
+                    </label>
+                    <label>
+                        Altitude
+                        <input type="number" id="node-remove-alt" step="0.1" value="0" required>
+                    </label>
+                </div>
+                <label>
+                    Node Type
+                    <select id="node-remove-type">
+                        <option value="GCS">GCS</option>
+                        <option value="FRIEND_GCS">FRIEND_GCS</option>
+                        <option value="APP6">APP6</option>
+                    </select>
+                </label>
+                <button type="submit">Gönder</button>
+            </form>
+
+            <form class="panel panel-wide" id="plan-form">
+                <div class="panel-head">
+                    <h2>Plan</h2>
+                    <span>subscribePlanUpdate</span>
+                </div>
+                <div class="double-input">
+                    <label>
+                        Plan Id
+                        <input type="text" id="plan-id" value="plan-01" required>
+                    </label>
+                    <label>
+                        Color Type
+                        <input type="number" id="plan-color" value="1" required>
+                    </label>
+                </div>
+                <label>
+                    Waypoint List JSON
+                    <textarea id="plan-waypoints" spellcheck="false">[
+  {
+    "position": {
+      "latitude": 39.92077,
+      "longitude": 32.85411,
+      "altitude": 1000
+    },
+    "type": "WAYPOINT",
+    "radius": 0
+  },
+  {
+    "position": {
+      "latitude": 39.93077,
+      "longitude": 32.86411,
+      "altitude": 1200
+    },
+    "type": "LOITER",
+    "radius": 150
+  }
+]</textarea>
+                </label>
+                <button type="submit">Gönder</button>
+            </form>
+
+            <form class="panel" id="position-form">
+                <div class="panel-head">
+                    <h2>Position</h2>
+                    <span>sendPosition</span>
+                </div>
+                <p class="panel-note">Bu form `Position` mesajını gönderir ve sunucu bunu varsayılan `GCS` tipiyle `NodeGeoPosition` yayınına dönüştürür.</p>
+                <div class="triple-input">
+                    <label>
+                        Latitude
+                        <input type="number" id="position-lat" step="0.000001" value="39.950000" required>
+                    </label>
+                    <label>
+                        Longitude
+                        <input type="number" id="position-lon" step="0.000001" value="32.880000" required>
+                    </label>
+                    <label>
+                        Altitude
+                        <input type="number" id="position-alt" step="0.1" value="900" required>
+                    </label>
+                </div>
+                <button type="submit">Gönder</button>
+            </form>
+
+            <section class="panel panel-log">
+                <div class="panel-head">
+                    <h2>Yayın Günlüğü</h2>
+                    <span>Son işlemler</span>
+                </div>
+                <div id="activity-log" class="activity-log"></div>
+            </section>
+        </section>
+    </main>
+    <script src="/assets/app.js" defer></script>
+</body>
+</html>

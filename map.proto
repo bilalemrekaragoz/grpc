@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+option java_package = "tr.com.havelsan.gytmap";
+option java_multiple_files = true;
+
+import "google/protobuf/empty.proto";
+
+service MapCommunicationService {
+  rpc subscribeNodePositionUpdate(google.protobuf.Empty) returns (stream NodeGeoPosition);
+  rpc subscribeNodeRemove(google.protobuf.Empty) returns (stream NodeGeoPosition);
+  rpc subscribePlanUpdate(google.protobuf.Empty) returns (stream Plan);
+
+  rpc sendPosition(Position) returns (google.protobuf.Empty);
+}
+
+message NodeGeoPosition {
+  string id = 1;
+  Position position = 2;
+  NodeType nodeType = 3;
+  optional string app6SymbolCode = 4;
+}
+
+message Position {
+  double latitude = 1;
+  double longitude = 2;
+  double altitude = 3;
+}
+
+enum NodeType {
+  GCS = 0;
+  FRIEND_GCS = 1;
+  APP6 = 2;
+}
+
+message Plan {
+  string id = 1;
+  repeated Waypoint waypointList = 2;
+  int32 colorType = 3;
+}
+
+message Waypoint {
+  Position position = 1;
+  WaypointType type = 2;
+  double radius = 3;
+}
+
+enum WaypointType {
+  WAYPOINT = 0;
+  LOITER = 1;
+}
